@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AZN Converter</title>
+  <meta name="description" content="Fast currency converter for the Azerbaijani manat">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>₼</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1><span class="logo">₼</span> <span data-i18n="title">Valyuta çevirici</span></h1>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="az">AZ</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="converter">
+      <label class="field">
+        <span data-i18n="amount">Məbləğ</span>
+        <input id="amount" type="text" inputmode="decimal" value="100" autocomplete="off">
+      </label>
+
+      <div class="pair">
+        <label class="field">
+          <span data-i18n="from">Haradan</span>
+          <select id="from"></select>
+        </label>
+        <button id="swap" class="swap" type="button" title="Swap">⇄</button>
+        <label class="field">
+          <span data-i18n="to">Haraya</span>
+          <select id="to"></select>
+        </label>
+      </div>
+
+      <output id="result" class="result">—</output>
+      <p id="rate" class="rate"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="popular">Populyar valyutalar</h2>
+      <ul id="popular" class="popular"></ul>
+    </section>
+
+    <footer>
+      <span id="status"></span>
+      <button id="refresh" class="link" type="button" data-i18n="refresh">Yenilə</button>
+    </footer>
+  </main>
+
+  <script src="rates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
